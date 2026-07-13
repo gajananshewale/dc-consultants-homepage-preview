@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>DC Consultants — Global Talent &amp; HR Advisory</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root{
+    --ink:#0d2b33;
+    --ink-2:#0a2229;
+    --ink-3:#123640;
+    --paper:#f4f3ee;
+    --card:#fdfcf9;
+    --text:#22333a;
+    --muted:#5b6d72;
+    --gold:#a97f1f;
+    --gold-soft:#c9a54a;
+    --line:rgba(13,43,51,.14);
+    --on-ink:#edf0e9;
+    --on-ink-muted:#9db3b4;
+    --gold-on-ink:#d9b45c;
+    --line-on-ink:rgba(237,240,233,.16);
+    --shadow:0 1px 2px rgba(13,43,51,.05),0 12px 32px -16px rgba(13,43,51,.18);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --paper:#0e1c21;
+      --card:#152a31;
+      --text:#dfe5dd;
+      --muted:#93a7a8;
+      --gold:#d0ab52;
+      --gold-soft:#b8912f;
+      --line:rgba(223,229,221,.14);
+      --shadow:0 1px 2px rgba(0,0,0,.3),0 12px 32px -16px rgba(0,0,0,.5);
+    }
+  }
+  :root[data-theme="light"]{
+    --paper:#f4f3ee;
+    --card:#fdfcf9;
+    --text:#22333a;
+    --muted:#5b6d72;
+    --gold:#a97f1f;
+    --gold-soft:#c9a54a;
+    --line:rgba(13,43,51,.14);
+    --shadow:0 1px 2px rgba(13,43,51,.05),0 12px 32px -16px rgba(13,43,51,.18);
+  }
+  :root[data-theme="dark"]{
+    --paper:#0e1c21;
+    --card:#152a31;
+    --text:#dfe5dd;
+    --muted:#93a7a8;
+    --gold:#d0ab52;
+    --gold-soft:#b8912f;
+    --line:rgba(223,229,221,.14);
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 12px 32px -16px rgba(0,0,0,.5);
+  }
+
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--text);
+    font-family:"Avenir Next","Segoe UI","Helvetica Neue",Arial,sans-serif;
+    font-size:16.5px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{
+    font-family:"Palatino","Palatino Linotype","Book Antiqua","URW Palladio L",Georgia,serif;
+    font-weight:500;
+    line-height:1.12;
+    margin:0;
+    text-wrap:balance;
+    letter-spacing:-.01em;
+  }
+  p{margin:0}
+  a{color:inherit}
+  img,svg{max-width:100%}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+  .eyebrow{
+    font-size:12px;
+    font-weight:600;
+    letter-spacing:.22em;
+    text-transform:uppercase;
+    color:var(--gold);
+  }
+  .dark .eyebrow{color:var(--gold-on-ink)}
+  .section{padding:96px 0}
+  .section-head{display:flex;flex-direction:column;gap:14px;max-width:640px;margin-bottom:56px}
+  .section-head h2{font-size:clamp(28px,4vw,40px)}
+  .section-head p{color:var(--muted);font-size:17px}
+  .dark{background:var(--ink);color:var(--on-ink)}
+  .dark .section-head p{color:var(--on-ink-muted)}
+
+  /* ---------- header ---------- */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:color-mix(in srgb,var(--ink) 92%,transparent);
+    backdrop-filter:blur(10px);
+    -webkit-backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line-on-ink);
+  }
+  .nav{
+    display:flex;align-items:center;justify-content:space-between;
+    gap:24px;height:72px;
+  }
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--on-ink)}
+  .brand-name{
+    font-family:"Palatino","Palatino Linotype",Georgia,serif;
+    font-size:19px;letter-spacing:.02em;
+  }
+  .brand-name small{
+    display:block;
+    font-family:"Avenir Next","Segoe UI",sans-serif;
+    font-size:10px;font-weight:600;letter-spacing:.28em;text-transform:uppercase;
+    color:var(--gold-on-ink);margin-top:1px;
+  }
+  .nav-links{display:flex;align-items:center;gap:28px;list-style:none;margin:0;padding:0}
+  .nav-links a{
+    color:var(--on-ink-muted);text-decoration:none;font-size:14px;font-weight:500;
+  }
+  .nav-links a:hover,.nav-links a:focus-visible{color:var(--on-ink)}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    padding:12px 22px;border-radius:3px;
+    font-size:14.5px;font-weight:600;letter-spacing:.01em;
+    text-decoration:none;cursor:pointer;border:1px solid transparent;
+    transition:background .18s ease,color .18s ease,border-color .18s ease;
+    font-family:inherit;
+  }
+  .btn-gold{background:var(--gold-soft);color:#122a30;border-color:var(--gold-soft)}
+  :root[data-theme="dark"] .btn-gold, .btn-gold{color:#122a30}
+  .btn-gold:hover{background:var(--gold-on-ink)}
+  .btn-ghost{border-color:var(--line-on-ink);color:var(--on-ink)}
+  .btn-ghost:hover{border-color:var(--on-ink-muted)}
+  .btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{
+    outline:2px solid var(--gold-soft);outline-offset:2px;
+  }
+  @media (max-width:840px){.nav-links{display:none}}
+
+  /* ---------- hero ---------- */
+  .hero{background:var(--ink);color:var(--on-ink);overflow:hidden}
+  .hero-grid{
+    display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);
+    gap:48px;align-items:center;padding:88px 0 72px;
+  }
+  .hero h1{font-size:clamp(38px,5.4vw,62px)}
+  .hero h1 em{font-style:italic;color:var(--gold-on-ink)}
+  .hero-copy{display:flex;flex-direction:column;gap:26px;align-items:flex-start}
+  .hero-sub{color:var(--on-ink-muted);font-size:18px;max-width:52ch}
+  .hero-ctas{display:flex;gap:14px;flex-wrap:wrap}
+  .hero-proof{
+    display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;
+    font-size:13px;color:var(--on-ink-muted);letter-spacing:.02em;
+  }
+  .hero-proof strong{color:var(--on-ink);font-weight:600}
+  .globe-box{position:relative;display:flex;justify-content:center}
+  .globe-caption{
+    position:absolute;bottom:-6px;left:50%;transform:translateX(-50%);
+    font-size:11px;letter-spacing:.24em;text-transform:uppercase;
+    color:var(--on-ink-muted);white-space:nowrap;
+  }
+  @media (max-width:900px){
+    .hero-grid{grid-template-columns:1fr;padding:64px 0 56px}
+    .globe-box{max-width:380px;margin:0 auto}
+  }
+  @keyframes drift{to{stroke-dashoffset:-240}}
+  @keyframes pulse{0%,100%{opacity:.55}50%{opacity:1}}
+  .route{animation:drift 14s linear infinite}
+  .node-halo{animation:pulse 3.4s ease-in-out infinite}
+  @media (prefers-reduced-motion:reduce){
+    .route,.node-halo{animation:none}
+    html{scroll-behavior:auto}
+    .reveal{opacity:1 !important;transform:none !important;transition:none !important}
+  }
+
+  /* ---------- stats ---------- */
+  .stats{background:var(--ink-2);color:var(--on-ink);border-top:1px solid var(--line-on-ink)}
+  .stats-grid{
+    display:grid;grid-template-columns:repeat(4,1fr);
+    padding:36px 0;
+  }
+  .stat{
+    display:flex;flex-direction:column;gap:4px;padding:8px 28px;
+    border-left:1px solid var(--line-on-ink);
+  }
+  .stat:first-child{border-left:none;padding-left:0}
+  .stat b{
+    font-family:"Palatino","Palatino Linotype",Georgia,serif;
+    font-size:clamp(26px,3vw,36px);font-weight:500;
+    font-variant-numeric:tabular-nums;color:var(--gold-on-ink);
+  }
+  .stat span{font-size:13px;color:var(--on-ink-muted);letter-spacing:.04em}
+  @media (max-width:840px){
+    .stats-grid{grid-template-columns:1fr 1fr;gap:20px 0}
+    .stat:nth-child(3){border-left:none;padding-left:0}
+  }
+
+  /* ---------- services ---------- */
+  .svc-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  .svc{
+    background:var(--card);border:1px solid var(--line);border-radius:4px;
+    padding:34px 32px;display:flex;flex-direction:column;gap:14px;
+    box-shadow:var(--shadow);
+  }
+  .svc h3{font-size:23px}
+  .svc p{color:var(--muted);font-size:15.5px}
+  .svc-for{
+    font-size:13px;color:var(--text);
+    border-top:1px solid var(--line);padding-top:14px;margin-top:auto;
+  }
+  .svc-for b{font-weight:600;letter-spacing:.12em;text-transform:uppercase;font-size:11px;color:var(--gold);display:block;margin-bottom:3px}
+  .svc-mark{width:34px;height:34px;color:var(--gold)}
+  @media (max-width:760px){.svc-grid{grid-template-columns:1fr}}
+
+  /* ---------- process ---------- */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;counter-reset:step}
+  .step{
+    padding:28px 26px 6px 0;margin-right:26px;
+    border-top:1px solid var(--line-on-ink);
+    display:flex;flex-direction:column;gap:10px;position:relative;
+  }
+  .step::before{
+    counter-increment:step;content:counter(step,decimal-leading-zero);
+    font-family:"Palatino","Palatino Linotype",Georgia,serif;
+    font-size:15px;color:var(--gold-on-ink);letter-spacing:.08em;
+  }
+  .step::after{
+    content:"";position:absolute;top:-1px;left:0;width:44px;height:1px;background:var(--gold-on-ink);
+  }
+  .step h3{font-size:19px;color:var(--on-ink)}
+  .step p{font-size:14.5px;color:var(--on-ink-muted)}
+  .step small{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-on-ink)}
+  @media (max-width:840px){.steps{grid-template-columns:1fr 1fr;gap:12px 0}}
+  @media (max-width:560px){.steps{grid-template-columns:1fr}}
+
+  /* ---------- clients & quotes ---------- */
+  .logo-wall{
+    display:grid;grid-template-columns:repeat(4,1fr);
+    border:1px solid var(--line);border-radius:6px;overflow:hidden;
+    background:var(--card);margin:30px 0 22px;
+  }
+  .logo-wall .cell{
+    display:flex;align-items:center;justify-content:center;
+    min-height:96px;padding:20px 16px;text-align:center;
+    border-right:1px solid var(--line);border-bottom:1px solid var(--line);
+    color:var(--muted);transition:color .25s ease,background .25s ease;
+  }
+  .logo-wall .cell:hover{color:var(--ink);background:#faf8f2}
+  .logo-wall .cell:nth-child(4n){border-right:none}
+  .logo-wall .cell:nth-last-child(-n+4){border-bottom:none}
+  .logo-mark{font-size:16.5px;line-height:1.15;letter-spacing:.01em}
+  .logo-mark.serif{font-family:"Palatino","Palatino Linotype",Georgia,serif;font-weight:600}
+  .logo-mark.sans{font-weight:700;letter-spacing:.03em}
+  .logo-mark.wide{font-weight:600;letter-spacing:.22em;text-transform:uppercase;font-size:13px}
+  .logo-mark.italic{font-family:"Palatino","Palatino Linotype",Georgia,serif;font-style:italic;font-size:18px}
+  .logo-mark .accent{color:var(--gold)}
+  .clients-note{font-size:13.5px;color:var(--muted);margin-bottom:60px}
+  .clients-note b{color:var(--text);font-weight:600}
+  @media (max-width:840px){.logo-wall{grid-template-columns:repeat(2,1fr)}
+    .logo-wall .cell:nth-child(4n){border-right:1px solid var(--line)}
+    .logo-wall .cell:nth-child(2n){border-right:none}
+    .logo-wall .cell:nth-last-child(-n+4){border-bottom:1px solid var(--line)}
+    .logo-wall .cell:nth-last-child(-n+2){border-bottom:none}}
+  .quote-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .quote{
+    background:var(--card);border:1px solid var(--line);border-radius:4px;
+    padding:30px 28px;display:flex;flex-direction:column;gap:18px;box-shadow:var(--shadow);
+  }
+  .quote blockquote{
+    margin:0;font-family:"Palatino","Palatino Linotype",Georgia,serif;
+    font-size:18px;line-height:1.5;font-style:italic;
+  }
+  .quote blockquote::before{content:"\201C";color:var(--gold);margin-right:2px}
+  .quote blockquote::after{content:"\201D";color:var(--gold)}
+  .quote cite{font-style:normal;font-size:13.5px;color:var(--muted)}
+  .quote cite b{display:block;color:var(--text);font-weight:600}
+  @media (max-width:840px){.quote-grid{grid-template-columns:1fr}}
+
+  /* ---------- insights ---------- */
+  .insight-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:34px}
+  .insight{
+    display:flex;flex-direction:column;background:var(--card);
+    border:1px solid var(--line);border-radius:6px;overflow:hidden;
+    box-shadow:var(--shadow);text-decoration:none;color:inherit;
+    transition:transform .25s ease,box-shadow .25s ease;
+  }
+  .insight:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(13,43,51,.16)}
+  .insight .thumb{height:8px;background:linear-gradient(90deg,var(--gold),var(--gold-soft))}
+  .insight .body{padding:24px 22px 26px;display:flex;flex-direction:column;gap:12px;flex:1}
+  .insight .cat{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+  .insight h3{font-family:"Palatino","Palatino Linotype",Georgia,serif;font-size:19px;line-height:1.28}
+  .insight p{font-size:13.5px;color:var(--muted);line-height:1.55;flex:1}
+  .insight .meta{display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--muted);margin-top:4px}
+  .insight .meta .dot{width:3px;height:3px;border-radius:50%;background:var(--muted);display:inline-block}
+  .insight .read{color:var(--gold);font-weight:600;font-size:13.5px;letter-spacing:.01em}
+  .insight:hover .read{text-decoration:underline}
+  @media (max-width:960px){.insight-grid{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:520px){.insight-grid{grid-template-columns:1fr}}
+
+  /* ---------- offices ---------- */
+  .office-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .office{
+    border:1px solid var(--line);border-radius:4px;background:var(--card);
+    padding:28px;display:flex;flex-direction:column;gap:8px;box-shadow:var(--shadow);
+  }
+  .office h3{font-size:21px}
+  .office .country{font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+  .office p{font-size:14.5px;color:var(--muted)}
+  .office-contact{font-size:13px;color:var(--text);font-weight:600}
+  .office a{color:var(--text);text-decoration:none;font-size:14.5px;margin-top:2px}
+  .office a:hover{color:var(--gold)}
+  @media (max-width:840px){.office-grid{grid-template-columns:1fr}}
+
+  /* ---------- lead form ---------- */
+  .lead{background:var(--ink);color:var(--on-ink)}
+  .lead-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:56px;align-items:start}
+  .lead h2{font-size:clamp(28px,4vw,40px);color:var(--on-ink)}
+  .lead-points{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}
+  .lead-points li{
+    display:flex;gap:12px;font-size:15px;color:var(--on-ink-muted);
+  }
+  .lead-points li::before{content:"—";color:var(--gold-on-ink);flex:none}
+  form{
+    background:var(--ink-3);border:1px solid var(--line-on-ink);border-radius:4px;
+    padding:34px;display:flex;flex-direction:column;gap:18px;
+  }
+  .field{display:flex;flex-direction:column;gap:6px}
+  .field label{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--on-ink-muted)}
+  .field input,.field select,.field textarea{
+    background:var(--ink-2);border:1px solid var(--line-on-ink);border-radius:3px;
+    color:var(--on-ink);padding:12px 14px;font-size:15px;font-family:inherit;
+  }
+  .field textarea{resize:vertical;min-height:88px}
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .form-note{font-size:12.5px;color:var(--on-ink-muted)}
+  .success{
+    display:none;flex-direction:column;gap:10px;align-items:flex-start;
+    padding:12px 0;
+  }
+  .success h3{color:var(--gold-on-ink);font-size:24px}
+  .success p{color:var(--on-ink-muted);font-size:15px}
+  @media (max-width:840px){.lead-grid{grid-template-columns:1fr}.two-col{grid-template-columns:1fr}}
+
+  /* ---------- footer ---------- */
+  footer{background:var(--ink-2);color:var(--on-ink-muted);border-top:1px solid var(--line-on-ink)}
+  .foot{
+    display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;
+    padding:36px 0;font-size:13.5px;align-items:center;
+  }
+  .foot a{color:var(--on-ink-muted);text-decoration:none;margin-left:20px}
+  .foot a:hover{color:var(--on-ink)}
+
+  /* ---------- reveal ---------- */
+  .reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+  .reveal.in{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="DC Consultants home">
+      <svg width="42" height="42" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <circle cx="24" cy="24" r="18" stroke="#edf0e9" stroke-width="2.1"/>
+        <path d="M6 24H42" stroke="#edf0e9" stroke-width="2.1"/>
+        <ellipse cx="24" cy="24" rx="8" ry="18" stroke="#edf0e9" stroke-width="2.1"/>
+        <path d="M10.5 14.5c4 2.6 23 2.6 27 0M10.5 33.5c4-2.6 23-2.6 27 0" stroke="#edf0e9" stroke-width="2.1" stroke-linecap="round"/>
+        <circle cx="37" cy="11" r="3.4" fill="var(--gold-on-ink)"/>
+      </svg>
+      <span class="brand-name">DC Consultants<small>Global Talent Partners</small></span>
+    </a>
+    <nav aria-label="Primary">
+      <ul class="nav-links">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#approach">Approach</a></li>
+        <li><a href="#clients">Clients</a></li>
+        <li><a href="#insights">Insights</a></li>
+        <li><a href="#offices">Global reach</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-gold" href="#contact">Book a consultation</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow" style="color:var(--gold-on-ink)">Talent &amp; HR Advisory · Est. 2013</span>
+        <h1>The right people, on <em>any continent.</em></h1>
+        <p class="hero-sub">
+          DC Consultants helps ambitious organizations hire from the front line to the
+          boardroom. Operating from Mumbai, Dubai and San&nbsp;Jose, we have placed more
+          than 10,000 professionals for corporates and growing businesses over the past decade.
+        </p>
+        <div class="hero-ctas">
+          <a class="btn btn-gold" href="#contact">Discuss your hiring plan</a>
+          <a class="btn btn-ghost" href="#services">Explore services</a>
+        </div>
+        <p class="hero-proof">
+          <strong>Trusted by</strong>
+          <span>Stewart Title · Intelenet · Property Pistol · Fogla Corp · VTION</span>
+        </p>
+      </div>
+
+      <div class="globe-box" aria-hidden="true">
+        <svg viewBox="0 0 420 420" width="420" height="420" fill="none">
+          <circle cx="210" cy="210" r="170" stroke="var(--line-on-ink)" stroke-width="1.5"/>
+          <ellipse cx="210" cy="210" rx="170" ry="66" stroke="var(--line-on-ink)" stroke-width="1.5"/>
+          <ellipse cx="210" cy="210" rx="66" ry="170" stroke="var(--line-on-ink)" stroke-width="1.5"/>
+          <ellipse cx="210" cy="210" rx="120" ry="170" stroke="var(--line-on-ink)" stroke-width="1" opacity=".5"/>
+          <line x1="40" y1="210" x2="380" y2="210" stroke="var(--line-on-ink)" stroke-width="1" opacity=".5"/>
+          <!-- routes -->
+          <path class="route" d="M300 260 Q 210 130 128 196" stroke="var(--gold-on-ink)" stroke-width="1.6" stroke-dasharray="5 7" opacity=".8"/>
+          <path class="route" d="M128 196 Q 150 80 262 118" stroke="var(--gold-on-ink)" stroke-width="1.6" stroke-dasharray="5 7" opacity=".8" style="animation-delay:-4s"/>
+          <path class="route" d="M262 118 Q 330 170 300 260" stroke="var(--gold-on-ink)" stroke-width="1.6" stroke-dasharray="5 7" opacity=".8" style="animation-delay:-8s"/>
+          <!-- nodes -->
+          <g>
+            <circle class="node-halo" cx="300" cy="260" r="13" fill="var(--gold-on-ink)" opacity=".25"/>
+            <circle cx="300" cy="260" r="5" fill="var(--gold-on-ink)"/>
+            <text x="300" y="290" text-anchor="middle" fill="#edf0e9" font-family="Avenir Next,Segoe UI,sans-serif" font-size="12" letter-spacing="2">MUMBAI</text>
+          </g>
+          <g>
+            <circle class="node-halo" cx="262" cy="118" r="13" fill="var(--gold-on-ink)" opacity=".25" style="animation-delay:-1s"/>
+            <circle cx="262" cy="118" r="5" fill="var(--gold-on-ink)"/>
+            <text x="262" y="100" text-anchor="middle" fill="#edf0e9" font-family="Avenir Next,Segoe UI,sans-serif" font-size="12" letter-spacing="2">DUBAI</text>
+          </g>
+          <g>
+            <circle class="node-halo" cx="128" cy="196" r="13" fill="var(--gold-on-ink)" opacity=".25" style="animation-delay:-2s"/>
+            <circle cx="128" cy="196" r="5" fill="var(--gold-on-ink)"/>
+            <text x="128" y="178" text-anchor="middle" fill="#edf0e9" font-family="Avenir Next,Segoe UI,sans-serif" font-size="12" letter-spacing="2">SAN JOSE</text>
+          </g>
+        </svg>
+        <span class="globe-caption">One search bench · Three time zones</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="stats" aria-label="Key numbers">
+    <div class="wrap stats-grid">
+      <div class="stat"><b>10,000+</b><span>Candidates placed</span></div>
+      <div class="stat"><b>10+ yrs</b><span>In executive &amp; volume hiring</span></div>
+      <div class="stat"><b>3</b><span>Countries · India, UAE, USA</span></div>
+      <div class="stat"><b>25+</b><span>Active client partners</span></div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="section" id="services">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">What we do</span>
+        <h2>Four ways to engage us</h2>
+        <p>Every engagement starts with one question: what does your organization need to
+           achieve, and who does it need to get there? These are the four ways we answer it.</p>
+      </div>
+      <div class="svc-grid">
+        <article class="svc reveal">
+          <svg class="svc-mark" viewBox="0 0 34 34" fill="none" aria-hidden="true"><circle cx="13" cy="12" r="6" stroke="currentColor" stroke-width="2"/><path d="M3 30c1.5-6 5.5-9 10-9s8.5 3 10 9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M24 6l6 6M30 6l-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <h3>Recruitment Services</h3>
+          <p>Permanent hiring across functions and seniority levels — from single critical
+             roles to multi-city hiring drives. Calibrated briefs, pre-assessed shortlists,
+             and offer-to-joining follow-through.</p>
+          <p class="svc-for"><b>Best for</b>Teams that need quality hires at pace, without adding internal recruiters.</p>
+        </article>
+        <article class="svc reveal">
+          <svg class="svc-mark" viewBox="0 0 34 34" fill="none" aria-hidden="true"><path d="M17 3l4.2 8.5L30 13l-6.5 6.3L25 29l-8-4.4L9 29l1.5-9.7L4 13l8.8-1.5L17 3z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+          <h3>Executive Search</h3>
+          <p>Confidential, research-led search for CXO, board and business-head mandates.
+             We map the market, approach passive leaders, and manage the process with the
+             discretion senior moves demand.</p>
+          <p class="svc-for"><b>Best for</b>Leadership roles where the best candidate isn't applying anywhere.</p>
+        </article>
+        <article class="svc reveal">
+          <svg class="svc-mark" viewBox="0 0 34 34" fill="none" aria-hidden="true"><rect x="4" y="4" width="11" height="11" rx="1.5" stroke="currentColor" stroke-width="2"/><rect x="19" y="4" width="11" height="11" rx="1.5" stroke="currentColor" stroke-width="2"/><rect x="4" y="19" width="11" height="11" rx="1.5" stroke="currentColor" stroke-width="2"/><path d="M24.5 19v11M19 24.5h11" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <h3>Recruitment Process Outsourcing</h3>
+          <p>A dedicated DC team embedded in your business, owning the pipeline end to end —
+             sourcing, screening, scheduling, offers and reporting — under your employer brand.</p>
+          <p class="svc-for"><b>Best for</b>Organizations hiring 20+ roles a quarter that want one accountable partner.</p>
+        </article>
+        <article class="svc reveal">
+          <svg class="svc-mark" viewBox="0 0 34 34" fill="none" aria-hidden="true"><path d="M5 29V17M13 29V9M21 29V13M29 29V5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <h3>Strategic HR Advisory</h3>
+          <p>Organization design, HR policy, performance frameworks and workforce planning —
+             practical structures that keep the people you hire productive and engaged.</p>
+          <p class="svc-for"><b>Best for</b>Founders and HR heads building people systems that scale beyond them.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- APPROACH -->
+  <section class="section dark" id="approach">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">How an engagement runs</span>
+        <h2 style="color:var(--on-ink)">From brief to onboarded, with dates attached</h2>
+        <p>You'll know what happens next at every stage — and when. This is the standard
+           cadence for a retained search; volume and RPO engagements follow their own agreed calendar.</p>
+      </div>
+      <div class="steps">
+        <div class="step reveal">
+          <h3>Calibrate the brief</h3>
+          <p>A working session on the role, the team it joins, and what success looks like at 12 months — not just a job description.</p>
+          <small>Within 48 hours</small>
+        </div>
+        <div class="step reveal">
+          <h3>Map &amp; shortlist</h3>
+          <p>We map the market across our three regions, approach fitting candidates, and assess before you ever see a CV.</p>
+          <small>Shortlist in 7–10 days</small>
+        </div>
+        <div class="step reveal">
+          <h3>Interview &amp; decide</h3>
+          <p>We run scheduling, structured feedback and reference checks, and keep candidates warm between rounds.</p>
+          <small>Weeks 2–4</small>
+        </div>
+        <div class="step reveal">
+          <h3>Offer &amp; land</h3>
+          <p>Offer negotiation, resignation support and a 90-day check-in after joining — with a replacement guarantee behind every placement.</p>
+          <small>90-day follow-through</small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLIENTS & TESTIMONIALS -->
+  <section class="section" id="clients">
+    <div class="wrap">
+      <div class="section-head reveal" style="margin-bottom:8px">
+        <span class="eyebrow">Who we work with</span>
+        <h2>Trusted across real estate, technology, BFSI and manufacturing</h2>
+      </div>
+      <div class="logo-wall reveal" aria-label="Selected clients">
+        <div class="cell"><span class="logo-mark wide">Stewart&nbsp;Title</span></div>
+        <div class="cell"><span class="logo-mark sans">intelenet<span class="accent">.</span></span></div>
+        <div class="cell"><span class="logo-mark serif">Property Pistol</span></div>
+        <div class="cell"><span class="logo-mark sans">FOGLA<span class="accent">&nbsp;CORP</span></span></div>
+        <div class="cell"><span class="logo-mark sans">VTION</span></div>
+        <div class="cell"><span class="logo-mark italic">Ufony</span></div>
+        <div class="cell"><span class="logo-mark wide">Telecom&nbsp;SSC</span></div>
+        <div class="cell"><span class="logo-mark serif">Property <span class="accent">Cloud</span></span></div>
+      </div>
+      <p class="clients-note reveal"><b>25+ organisations</b> across three continents — from listed corporates to venture-backed scale-ups — trust DC Consultants with their most critical hires.</p>
+      <div class="quote-grid">
+        <figure class="quote reveal">
+          <blockquote>They are able to recruit from a wide range of experience and industries across the globe.</blockquote>
+          <figcaption><cite><b>Rohan Thadani</b>Intelenet Impact</cite></figcaption>
+        </figure>
+        <figure class="quote reveal">
+          <blockquote>We are happy with the qualified team at DC Consultants. They are diligent and consistent.</blockquote>
+          <figcaption><cite><b>Ashish Agarwal</b>Property Pistol Realty Pvt Ltd</cite></figcaption>
+        </figure>
+        <figure class="quote reveal">
+          <blockquote>Their personalized approach sets them apart from other firms.</blockquote>
+          <figcaption><cite><b>Tapash Das</b>Head — HR &amp; Admin</cite></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- INSIGHTS -->
+  <section class="section" id="insights" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Insights from our experts</span>
+        <h2>Perspectives on hiring, work and talent</h2>
+        <p>Practical reading for leaders who hire — written by the DC Consultants team on the
+           trends shaping recruitment across India, the Gulf and the US.</p>
+      </div>
+      <div class="insight-grid">
+        <a class="insight reveal" href="https://www.dcconsultants.in/the-value-of-skills-in-the-hiring-process/" target="_blank" rel="noopener">
+          <div class="thumb"></div>
+          <div class="body">
+            <span class="cat">Skills-based hiring</span>
+            <h3>The Value of Skills in the Hiring Process</h3>
+            <p>Why skills-based hiring is replacing resume-first recruitment to build more innovative, diverse teams.</p>
+            <div class="meta"><span>6 min read</span><span class="dot"></span><span>25 Apr 2025</span></div>
+            <span class="read">Read article →</span>
+          </div>
+        </a>
+        <a class="insight reveal" href="https://www.dcconsultants.in/is-hybrid-work-model-the-future-of-corporate-india/" target="_blank" rel="noopener">
+          <div class="thumb"></div>
+          <div class="body">
+            <span class="cat">Future of work</span>
+            <h3>Is the Hybrid Work Model the Future of Corporate India?</h3>
+            <p>How hybrid work is balancing office presence with flexibility — the talent gains and the culture trade-offs.</p>
+            <div class="meta"><span>7 min read</span><span class="dot"></span><span>11 Apr 2025</span></div>
+            <span class="read">Read article →</span>
+          </div>
+        </a>
+        <a class="insight reveal" href="https://www.dcconsultants.in/how-to-make-an-ats-compliant-resume-that-will-be-noticed/" target="_blank" rel="noopener">
+          <div class="thumb"></div>
+          <div class="body">
+            <span class="cat">Career advice</span>
+            <h3>How to Make an ATS-Compliant Resume That Gets Noticed</h3>
+            <p>Keep it simple, use the right keywords and tailor to the role to get past automated screening.</p>
+            <div class="meta"><span>5 min read</span><span class="dot"></span><span>21 Mar 2025</span></div>
+            <span class="read">Read article →</span>
+          </div>
+        </a>
+        <a class="insight reveal" href="https://www.dcconsultants.in/remote-work-regulations-in-the-us-what-employers-should-know/" target="_blank" rel="noopener">
+          <div class="thumb"></div>
+          <div class="body">
+            <span class="cat">Compliance</span>
+            <h3>Remote Work Regulations in the US: What Employers Should Know</h3>
+            <p>Wage, tax, FMLA, ADA and reimbursement rules that vary by state when managing remote US teams.</p>
+            <div class="meta"><span>8 min read</span><span class="dot"></span><span>7 Mar 2025</span></div>
+            <span class="read">Read article →</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- OFFICES -->
+  <section class="section" id="offices" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Global reach</span>
+        <h2>Three offices. One search bench.</h2>
+        <p>Mandates are worked across regions, so a Dubai role can draw on our Mumbai research
+           team overnight and a candidate conversation in California the same day.</p>
+      </div>
+      <div class="office-grid">
+        <div class="office reveal">
+          <span class="country">India · HQ</span>
+          <h3>Navi Mumbai</h3>
+          <p>Nerul, Navi Mumbai, Maharashtra</p>
+          <a href="tel:+919987387111">+91 99873 87111</a>
+          <a href="tel:+912241234377">+91 22 4123 4377</a>
+        </div>
+        <div class="office reveal">
+          <span class="country">UAE</span>
+          <h3>Dubai</h3>
+          <p>Dubai Silicon Oasis, Dubai</p>
+          <a href="tel:+971585837917">+971 58 583 7917</a>
+        </div>
+        <div class="office reveal">
+          <span class="country">USA</span>
+          <h3>San Jose</h3>
+          <p>San Jose, California</p>
+          <a href="mailto:info@dcconsultants.in">info@dcconsultants.in</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LEAD FORM -->
+  <section class="section lead" id="contact">
+    <div class="wrap lead-grid">
+      <div class="reveal" style="display:flex;flex-direction:column;gap:22px">
+        <span class="eyebrow" style="color:var(--gold-on-ink)">Start a conversation</span>
+        <h2>Tell us who you're trying to hire</h2>
+        <ul class="lead-points">
+          <li>A response from a senior consultant within one business day</li>
+          <li>A calibrated brief and market view before any commercials</li>
+          <li>Confidential by default — for you and for candidates</li>
+        </ul>
+        <p style="color:var(--on-ink-muted);font-size:14.5px">
+          Prefer to talk now? Call
+          <a href="tel:+919987387111" style="color:var(--gold-on-ink);text-decoration:none">+91 99873 87111</a>
+          or write to <a href="mailto:info@dcconsultants.in" style="color:var(--gold-on-ink);text-decoration:none">info@dcconsultants.in</a>.
+        </p>
+      </div>
+
+      <form id="lead-form" novalidate>
+        <div id="form-fields" style="display:contents">
+          <div class="two-col">
+            <div class="field">
+              <label for="f-name">Your name</label>
+              <input id="f-name" name="name" type="text" autocomplete="name" required>
+            </div>
+            <div class="field">
+              <label for="f-email">Work email</label>
+              <input id="f-email" name="email" type="email" autocomplete="email" required>
+            </div>
+          </div>
+          <div class="two-col">
+            <div class="field">
+              <label for="f-company">Company</label>
+              <input id="f-company" name="company" type="text" autocomplete="organization" required>
+            </div>
+            <div class="field">
+              <label for="f-need">What do you need?</label>
+              <select id="f-need" name="need">
+                <option>Hiring for open roles</option>
+                <option>Executive search</option>
+                <option>Recruitment process outsourcing</option>
+                <option>Strategic HR advisory</option>
+                <option>Not sure yet — advise me</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="f-msg">Anything we should know? <span style="text-transform:none;letter-spacing:0;font-weight:400">(optional)</span></label>
+            <textarea id="f-msg" name="message" placeholder="e.g. 3 sales-head roles across Mumbai and Dubai, targeting Q3 start"></textarea>
+          </div>
+          <button class="btn btn-gold" type="submit">Request a callback</button>
+          <p class="form-note">We only use these details to respond to your enquiry. No newsletters, no sharing.</p>
+        </div>
+        <div class="success" id="form-success">
+          <h3>Thank you — we've got it.</h3>
+          <p>A senior consultant will come back to you within one business day. If it's
+             urgent, call the Mumbai office on +91 99873 87111.</p>
+        </div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>© 2026 DC Consultants · Talent &amp; HR Advisory · Mumbai · Dubai · San Jose</span>
+    <span>
+      <a href="#services">Services</a>
+      <a href="#approach">Approach</a>
+      <a href="#contact">Contact</a>
+      <a href="mailto:info@dcconsultants.in">info@dcconsultants.in</a>
+    </span>
+  </div>
+</footer>
+
+<script>
+  // scroll reveal
+  const io = new IntersectionObserver((entries)=>{
+    for(const e of entries){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} }
+  },{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  // demo form submit
+  const form = document.getElementById('lead-form');
+  form.addEventListener('submit',(ev)=>{
+    ev.preventDefault();
+    const req = ['f-name','f-email','f-company'];
+    let ok = true;
+    for(const id of req){
+      const el = document.getElementById(id);
+      if(!el.value.trim() || (el.type==='email' && !el.checkValidity())){
+        el.style.borderColor = '#d9b45c'; ok = false;
+      } else { el.style.borderColor = ''; }
+    }
+    if(!ok) return;
+    document.getElementById('form-fields').style.display='none';
+    const s = document.getElementById('form-success');
+    s.style.display='flex';
+    s.scrollIntoView({behavior:'smooth',block:'center'});
+  });
+</script>
+</body>
+</html>
