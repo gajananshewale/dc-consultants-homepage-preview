@@ -140,10 +140,30 @@
   @media (max-width:840px){.nav-links{display:none}}
 
   /* ---------- hero ---------- */
-  .hero{background:var(--ink);color:var(--on-ink);overflow:hidden}
+  .hero{background:var(--ink);color:var(--on-ink);overflow:hidden;position:relative;isolation:isolate}
+  .hero-media{position:absolute;inset:0;overflow:hidden;z-index:-2}
+  .hero-video{width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity 1s ease}
+  .hero-video.is-ready{opacity:.5}
+  .hero-scrim{
+    position:absolute;inset:0;z-index:-1;
+    background:
+      linear-gradient(90deg,var(--ink) 0%,rgba(13,43,51,.72) 46%,rgba(13,43,51,.28) 100%),
+      linear-gradient(180deg,rgba(13,43,51,.35) 0%,var(--ink) 92%);
+  }
+  .hero-mute{
+    position:absolute;right:24px;bottom:22px;z-index:2;
+    display:none;align-items:center;gap:7px;
+    background:rgba(13,43,51,.55);border:1px solid var(--line-on-ink);
+    color:var(--on-ink-muted);font-family:inherit;font-size:12px;font-weight:600;
+    letter-spacing:.06em;padding:8px 13px;border-radius:20px;cursor:pointer;
+    backdrop-filter:blur(6px);
+  }
+  .hero-mute.is-visible{display:inline-flex}
+  .hero-mute:hover{color:var(--on-ink);border-color:var(--on-ink-muted)}
   .hero-grid{
     display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);
     gap:48px;align-items:center;padding:88px 0 72px;
+    position:relative;
   }
   .hero h1{font-size:clamp(38px,5.4vw,62px)}
   .hero h1 em{font-style:italic;color:var(--gold-on-ink)}
@@ -388,6 +408,14 @@
 
   <!-- HERO -->
   <section class="hero">
+    <!-- Drop the real file at media/hero-reel.mp4 (+ media/hero-poster.jpg) and it fades in automatically; until then this stays invisible and the ink background/globe show through. -->
+    <div class="hero-media" aria-hidden="true">
+      <video class="hero-video" muted loop playsinline preload="metadata" poster="media/hero-poster.jpg">
+        <source src="media/hero-reel.mp4" type="video/mp4">
+      </video>
+    </div>
+    <div class="hero-scrim" aria-hidden="true"></div>
+    <button class="hero-mute" type="button" aria-label="Toggle video sound">Unmute</button>
     <div class="wrap hero-grid">
       <div class="hero-copy">
         <span class="eyebrow" style="color:var(--gold-on-ink)">Talent &amp; HR Advisory · Est. 2013</span>
@@ -731,6 +759,25 @@
     for(const e of entries){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} }
   },{threshold:.12});
   document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  // hero video: only reveal once a real source has actually loaded, so a missing file
+  // silently falls back to the plain ink background instead of showing a broken player
+  const heroVideo = document.querySelector('.hero-video');
+  const muteBtn = document.querySelector('.hero-mute');
+  if(heroVideo){
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    heroVideo.addEventListener('loadeddata', () => {
+      heroVideo.classList.add('is-ready');
+      if(muteBtn) muteBtn.classList.add('is-visible');
+      if(!reducedMotion) heroVideo.play().catch(()=>{});
+    });
+    if(muteBtn){
+      muteBtn.addEventListener('click', () => {
+        heroVideo.muted = !heroVideo.muted;
+        muteBtn.textContent = heroVideo.muted ? 'Unmute' : 'Mute';
+      });
+    }
+  }
 
   // demo form submit
   const form = document.getElementById('lead-form');
