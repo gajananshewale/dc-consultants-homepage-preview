@@ -141,25 +141,6 @@
 
   /* ---------- hero ---------- */
   .hero{background:var(--ink);color:var(--on-ink);overflow:hidden;position:relative;isolation:isolate}
-  .hero-media{position:absolute;inset:0;overflow:hidden;z-index:-2}
-  .hero-video{width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity 1s ease}
-  .hero-video.is-ready{opacity:.5}
-  .hero-scrim{
-    position:absolute;inset:0;z-index:-1;
-    background:
-      linear-gradient(90deg,var(--ink) 0%,rgba(13,43,51,.72) 46%,rgba(13,43,51,.28) 100%),
-      linear-gradient(180deg,rgba(13,43,51,.35) 0%,var(--ink) 92%);
-  }
-  .hero-mute{
-    position:absolute;right:24px;bottom:22px;z-index:2;
-    display:none;align-items:center;gap:7px;
-    background:rgba(13,43,51,.55);border:1px solid var(--line-on-ink);
-    color:var(--on-ink-muted);font-family:inherit;font-size:12px;font-weight:600;
-    letter-spacing:.06em;padding:8px 13px;border-radius:20px;cursor:pointer;
-    backdrop-filter:blur(6px);
-  }
-  .hero-mute.is-visible{display:inline-flex}
-  .hero-mute:hover{color:var(--on-ink);border-color:var(--on-ink-muted)}
   .hero-grid{
     display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);
     gap:48px;align-items:center;padding:88px 0 72px;
@@ -175,14 +156,47 @@
     font-size:13px;color:var(--on-ink-muted);letter-spacing:.02em;
   }
   .hero-proof strong{color:var(--on-ink);font-weight:600}
+
+  .hero-visual{
+    position:relative;aspect-ratio:1/1;border-radius:10px;overflow:hidden;
+    border:1px solid var(--line-on-ink);
+    box-shadow:0 30px 70px -24px rgba(0,0,0,.55),0 2px 10px rgba(0,0,0,.25);
+  }
+  .hero-video{width:100%;height:100%;object-fit:cover;display:block;background:var(--ink-3)}
+  .hero-visual-scrim{
+    position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(180deg,rgba(13,43,51,0) 60%,rgba(10,34,41,.75) 100%);
+  }
+  .hero-visual-tag{
+    position:absolute;left:16px;bottom:14px;z-index:2;
+    font-size:10.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--on-ink-muted);
+  }
+  .hero-mute{
+    position:absolute;right:14px;bottom:14px;z-index:2;
+    display:none;align-items:center;gap:7px;
+    background:rgba(13,43,51,.55);border:1px solid var(--line-on-ink);
+    color:var(--on-ink-muted);font-family:inherit;font-size:12px;font-weight:600;
+    letter-spacing:.06em;padding:8px 13px;border-radius:20px;cursor:pointer;
+    backdrop-filter:blur(6px);
+  }
+  .hero-mute.is-visible{display:inline-flex}
+  .hero-mute:hover{color:var(--on-ink);border-color:var(--on-ink-muted)}
+
   .globe-box{position:relative;display:flex;justify-content:center}
   .globe-caption{
     position:absolute;bottom:-6px;left:50%;transform:translateX(-50%);
     font-size:11px;letter-spacing:.24em;text-transform:uppercase;
     color:var(--on-ink-muted);white-space:nowrap;
   }
+  .offices-top{
+    display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);
+    gap:48px;align-items:center;margin-bottom:64px;
+  }
   @media (max-width:900px){
     .hero-grid{grid-template-columns:1fr;padding:64px 0 56px}
+    .hero-visual{max-width:420px;margin:0 auto;width:100%}
+    .offices-top{grid-template-columns:1fr}
     .globe-box{max-width:380px;margin:0 auto}
   }
   @keyframes drift{to{stroke-dashoffset:-240}}
@@ -408,14 +422,6 @@
 
   <!-- HERO -->
   <section class="hero">
-    <!-- Drop the real file at media/hero-reel.mp4 (+ media/hero-poster.jpg) and it fades in automatically; until then this stays invisible and the ink background/globe show through. -->
-    <div class="hero-media" aria-hidden="true">
-      <video class="hero-video" muted loop playsinline preload="metadata" poster="media/hero-poster.jpg">
-        <source src="media/hero-reel.mp4" type="video/mp4">
-      </video>
-    </div>
-    <div class="hero-scrim" aria-hidden="true"></div>
-    <button class="hero-mute" type="button" aria-label="Toggle video sound">Unmute</button>
     <div class="wrap hero-grid">
       <div class="hero-copy">
         <span class="eyebrow" style="color:var(--gold-on-ink)">Talent &amp; HR Advisory · Est. 2013</span>
@@ -435,35 +441,13 @@
         </p>
       </div>
 
-      <div class="globe-box" aria-hidden="true">
-        <svg viewBox="0 0 420 420" width="420" height="420" fill="none">
-          <circle cx="210" cy="210" r="170" stroke="var(--line-on-ink)" stroke-width="1.5"/>
-          <ellipse cx="210" cy="210" rx="170" ry="66" stroke="var(--line-on-ink)" stroke-width="1.5"/>
-          <ellipse cx="210" cy="210" rx="66" ry="170" stroke="var(--line-on-ink)" stroke-width="1.5"/>
-          <ellipse cx="210" cy="210" rx="120" ry="170" stroke="var(--line-on-ink)" stroke-width="1" opacity=".5"/>
-          <line x1="40" y1="210" x2="380" y2="210" stroke="var(--line-on-ink)" stroke-width="1" opacity=".5"/>
-          <!-- routes -->
-          <path class="route" d="M300 260 Q 210 130 128 196" stroke="var(--gold-on-ink)" stroke-width="1.6" stroke-dasharray="5 7" opacity=".8"/>
-          <path class="route" d="M128 196 Q 150 80 262 118" stroke="var(--gold-on-ink)" stroke-width="1.6" stroke-dasharray="5 7" opacity=".8" style="animation-delay:-4s"/>
-          <path class="route" d="M262 118 Q 330 170 300 260" stroke="var(--gold-on-ink)" stroke-width="1.6" stroke-dasharray="5 7" opacity=".8" style="animation-delay:-8s"/>
-          <!-- nodes -->
-          <g>
-            <circle class="node-halo" cx="300" cy="260" r="13" fill="var(--gold-on-ink)" opacity=".25"/>
-            <circle cx="300" cy="260" r="5" fill="var(--gold-on-ink)"/>
-            <text x="300" y="290" text-anchor="middle" fill="#edf0e9" font-family="Avenir Next,Segoe UI,sans-serif" font-size="12" letter-spacing="2">MUMBAI</text>
-          </g>
-          <g>
-            <circle class="node-halo" cx="262" cy="118" r="13" fill="var(--gold-on-ink)" opacity=".25" style="animation-delay:-1s"/>
-            <circle cx="262" cy="118" r="5" fill="var(--gold-on-ink)"/>
-            <text x="262" y="100" text-anchor="middle" fill="#edf0e9" font-family="Avenir Next,Segoe UI,sans-serif" font-size="12" letter-spacing="2">DUBAI</text>
-          </g>
-          <g>
-            <circle class="node-halo" cx="128" cy="196" r="13" fill="var(--gold-on-ink)" opacity=".25" style="animation-delay:-2s"/>
-            <circle cx="128" cy="196" r="5" fill="var(--gold-on-ink)"/>
-            <text x="128" y="178" text-anchor="middle" fill="#edf0e9" font-family="Avenir Next,Segoe UI,sans-serif" font-size="12" letter-spacing="2">SAN JOSE</text>
-          </g>
-        </svg>
-        <span class="globe-caption">One search bench · Three time zones</span>
+      <div class="hero-visual">
+        <video class="hero-video" muted loop playsinline preload="auto" poster="media/hero-poster.jpg" aria-hidden="true">
+          <source src="media/hero-reel.mp4" type="video/mp4">
+        </video>
+        <div class="hero-visual-scrim" aria-hidden="true"></div>
+        <span class="hero-visual-tag">Real placements, real conversations</span>
+        <button class="hero-mute" type="button" aria-label="Toggle video sound">Unmute</button>
       </div>
     </div>
   </section>
@@ -648,11 +632,43 @@
   <!-- OFFICES -->
   <section class="section" id="offices" style="padding-top:0">
     <div class="wrap">
-      <div class="section-head reveal">
-        <span class="eyebrow">Global reach</span>
-        <h2>Three offices. One search bench.</h2>
-        <p>Mandates are worked across regions, so a Dubai role can draw on our Mumbai research
-           team overnight and a candidate conversation in California the same day.</p>
+      <div class="offices-top">
+        <div class="section-head reveal" style="margin-bottom:0">
+          <span class="eyebrow">Global reach</span>
+          <h2>Three offices. One search bench.</h2>
+          <p>Mandates are worked across regions, so a Dubai role can draw on our Mumbai research
+             team overnight and a candidate conversation in California the same day.</p>
+        </div>
+        <div class="globe-box reveal" aria-hidden="true">
+          <svg viewBox="0 0 420 420" width="420" height="420" fill="none">
+            <circle cx="210" cy="210" r="170" stroke="var(--line)" stroke-width="1.5"/>
+            <ellipse cx="210" cy="210" rx="170" ry="66" stroke="var(--line)" stroke-width="1.5"/>
+            <ellipse cx="210" cy="210" rx="66" ry="170" stroke="var(--line)" stroke-width="1.5"/>
+            <ellipse cx="210" cy="210" rx="120" ry="170" stroke="var(--line)" stroke-width="1" opacity=".5"/>
+            <line x1="40" y1="210" x2="380" y2="210" stroke="var(--line)" stroke-width="1" opacity=".5"/>
+            <!-- routes -->
+            <path class="route" d="M300 260 Q 210 130 128 196" stroke="var(--gold)" stroke-width="1.6" stroke-dasharray="5 7" opacity=".8"/>
+            <path class="route" d="M128 196 Q 150 80 262 118" stroke="var(--gold)" stroke-width="1.6" stroke-dasharray="5 7" opacity=".8" style="animation-delay:-4s"/>
+            <path class="route" d="M262 118 Q 330 170 300 260" stroke="var(--gold)" stroke-width="1.6" stroke-dasharray="5 7" opacity=".8" style="animation-delay:-8s"/>
+            <!-- nodes -->
+            <g>
+              <circle class="node-halo" cx="300" cy="260" r="13" fill="var(--gold)" opacity=".25"/>
+              <circle cx="300" cy="260" r="5" fill="var(--gold)"/>
+              <text x="300" y="290" text-anchor="middle" fill="var(--text)" font-family="Avenir Next,Segoe UI,sans-serif" font-size="12" letter-spacing="2">MUMBAI</text>
+            </g>
+            <g>
+              <circle class="node-halo" cx="262" cy="118" r="13" fill="var(--gold)" opacity=".25" style="animation-delay:-1s"/>
+              <circle cx="262" cy="118" r="5" fill="var(--gold)"/>
+              <text x="262" y="100" text-anchor="middle" fill="var(--text)" font-family="Avenir Next,Segoe UI,sans-serif" font-size="12" letter-spacing="2">DUBAI</text>
+            </g>
+            <g>
+              <circle class="node-halo" cx="128" cy="196" r="13" fill="var(--gold)" opacity=".25" style="animation-delay:-2s"/>
+              <circle cx="128" cy="196" r="5" fill="var(--gold)"/>
+              <text x="128" y="178" text-anchor="middle" fill="var(--text)" font-family="Avenir Next,Segoe UI,sans-serif" font-size="12" letter-spacing="2">SAN JOSE</text>
+            </g>
+          </svg>
+          <span class="globe-caption" style="color:var(--muted)">One search bench · Three time zones</span>
+        </div>
       </div>
       <div class="office-grid">
         <div class="office reveal">
@@ -760,17 +776,16 @@
   },{threshold:.12});
   document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 
-  // hero video: only reveal once a real source has actually loaded, so a missing file
-  // silently falls back to the plain ink background instead of showing a broken player
+  // hero video: autoplay muted unless the visitor prefers reduced motion,
+  // in which case it stays paused on the poster frame
   const heroVideo = document.querySelector('.hero-video');
   const muteBtn = document.querySelector('.hero-mute');
   if(heroVideo){
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    heroVideo.addEventListener('loadeddata', () => {
-      heroVideo.classList.add('is-ready');
-      if(muteBtn) muteBtn.classList.add('is-visible');
-      if(!reducedMotion) heroVideo.play().catch(()=>{});
-    });
+    if(muteBtn) muteBtn.classList.add('is-visible');
+    if(!reducedMotion){
+      heroVideo.play().catch(()=>{});
+    }
     if(muteBtn){
       muteBtn.addEventListener('click', () => {
         heroVideo.muted = !heroVideo.muted;
